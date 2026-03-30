@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.gradleup.shadow' version '9.1.0'
+    id 'org.jetbrains.kotlin.jvm'
+}
+
+group = 'com.recovery'
+version = '1.0-SNAPSHOT'
+
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // KDBX processing library (Kotlin-based)
+    implementation 'app.keemobile:kotpass:0.13.0'
+    
+    // Pure Java cryptography (Bouncy Castle)
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.78.1'
+    
+    // CLI argument parsing
+    implementation 'info.picocli:picocli:4.7.5'
+    annotationProcessor 'info.picocli:picocli-codegen:4.7.5'
+    
+    // Logging (Optional but helpful)
+    implementation 'org.slf4j:slf4j-simple:2.0.7'
+    
+    // Okio for ByteString support
+    implementation 'com.squareup.okio:okio:3.9.0'
+}
+
+application {
+    mainClass = 'com.recovery.KeePassRecoveryMain'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
